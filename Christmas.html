@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, My Love</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #0a2e38, #1a5f7a);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            color: #ff4d4d;
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffcc00;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+        }
+        
+        .tree-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .tree {
+            position: relative;
+            width: 300px;
+            height: 500px;
+            margin: 0 auto;
+        }
+        
+        .tree-part {
+            position: absolute;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 100px solid #0a7e0a;
+            opacity: 0;
+            transform: scale(0.1);
+            animation: grow 0.8s forwards;
+        }
+        
+        .tree-part-1 {
+            bottom: 0;
+            left: 75px;
+            animation-delay: 0.3s;
+        }
+        
+        .tree-part-2 {
+            bottom: 70px;
+            left: 60px;
+            border-bottom-color: #0b8e0b;
+            animation-delay: 0.6s;
+        }
+        
+        .tree-part-3 {
+            bottom: 140px;
+            left: 45px;
+            border-bottom-color: #0c9e0c;
+            animation-delay: 0.9s;
+        }
+        
+        .tree-part-4 {
+            bottom: 210px;
+            left: 30px;
+            border-bottom-color: #0db80d;
+            animation-delay: 1.2s;
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            background-color: #8B4513;
+            bottom: 0;
+            left: 135px;
+            opacity: 0;
+            transform: scaleY(0.1);
+            animation: growTrunk 0.5s forwards;
+            animation-delay: 1.5s;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards, glow 2s infinite alternate;
+        }
+        
+        .decoration.red {
+            background-color: #ff3333;
+            box-shadow: 0 0 10px #ff3333;
+        }
+        
+        .decoration.blue {
+            background-color: #3399ff;
+            box-shadow: 0 0 10px #3399ff;
+        }
+        
+        .decoration.yellow {
+            background-color: #ffcc00;
+            box-shadow: 0 0 10px #ffcc00;
+        }
+        
+        .decoration.purple {
+            background-color: #cc66ff;
+            box-shadow: 0 0 10px #cc66ff;
+        }
+        
+        .star {
+            position: absolute;
+            top: 165px;
+            left: 137px;
+            color: gold;
+            font-size: 30px;
+            opacity: 0;
+            transform: scale(0);
+            animation: starAppear 0.8s forwards;
+            animation-delay: 1.8s;
+            text-shadow: 0 0 15px gold;
+            z-index: 20;
+        }
+        
+        .message-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .message-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .message-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ffcc00;
+            text-align: right;
+            margin-top: 20px;
+        }
+        
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        button {
+            background: linear-gradient(to bottom, #ff4d4d, #cc0000);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #a3d5ff;
+            font-size: 0.9rem;
+        }
+        
+        .hearts {
+            color: #ff4d4d;
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        
+        /* Animations */
+        @keyframes grow {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes growTrunk {
+            to {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes glow {
+            from {
+                filter: brightness(1);
+            }
+            to {
+                filter: brightness(1.3);
+            }
+        }
+        
+        @keyframes starAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tree-container, .message-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Merry Christmas, My Love!</h1>
+            <p class="subtitle">This special Christmas tree grows just for you</p>
+        </header>
+        
+        <div class="content">
+            <div class="tree-container">
+                <div class="tree">
+                    <!-- Tree parts -->
+                    <div class="tree-part tree-part-1"></div>
+                    <div class="tree-part tree-part-2"></div>
+                    <div class="tree-part tree-part-3"></div>
+                    <div class="tree-part tree-part-4"></div>
+                    
+                    <!-- Tree trunk -->
+                    <div class="tree-trunk"></div>
+                    
+                    <!-- Star on top -->
+                    <div class="star"><i class="fas fa-star"></i></div>
+                    
+                    <!-- Decorations will be added by JavaScript -->
+                </div>
+                
+                <div class="controls">
+                    <button id="growTreeBtn">
+                        <i class="fas fa-tree"></i> Grow Christmas Tree
+                    </button>
+                    <button id="addDecorationsBtn">
+                        <i class="fas fa-gem"></i> Add Decorations
+                    </button>
+                </div>
+            </div>
+            
+            <div class="message-container">
+                <h2 class="message-title">To My Beautiful Girlfriend</h2>
+                <div class="message-content">
+                    <p>My dearest love,</p>
+                    <p>This Christmas, I want you to know how incredibly grateful I am to have you in my life. You are the most wonderful gift I could ever receive, and every day with you feels like a holiday.</p>
+                    <p>As this tree grows and shines with lights, it reminds me of how our love has grown brighter and stronger with each passing day. Your smile lights up my world more than any Christmas star ever could.</p>
+                    <p>May this Christmas bring you as much joy and happiness as you've brought into my life. I cherish every moment we share and look forward to creating many more beautiful memories together.</p>
+                    <p>You are my greatest blessing, my favorite person, and my forever love.</p>
+                </div>
+                <div class="message-signature">
+                    With all my love, forever and always
+                </div>
+                <div class="hearts">
+                    <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color:#ff4d4d;"></i> for the most amazing girlfriend in the world</p>
+            <p>Merry Christmas 2023 | May our love shine brighter than Christmas lights</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const snowflakesContainer = document.body;
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Random position
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                snowflake.style.top = `${Math.random() * 100}vh`;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 10;
+                snowflake.style.animation = `fall ${duration}s linear infinite`;
+                
+                // Add to document
+                snowflakesContainer.appendChild(snowflake);
+                
+                // Add falling animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes fall {
+                        0% {
+                            transform: translateY(-10px) rotate(0deg);
+                            opacity: 0;
+                        }
+                        10% {
+                            opacity: 1;
+                        }
+                        90% {
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Grow tree animation
+        function growTree() {
+            const treeParts = document.querySelectorAll('.tree-part');
+            const treeTrunk = document.querySelector('.tree-trunk');
+            const star = document.querySelector('.star');
+            
+            // Reset animations
+            treeParts.forEach(part => {
+                part.style.animation = 'none';
+                part.style.opacity = '0';
+                part.style.transform = 'scale(0.1)';
+                
+                // Trigger reflow
+                void part.offsetWidth;
+                
+                // Re-add animation with delays
+                part.style.animation = '';
+            });
+            
+            treeTrunk.style.animation = 'none';
+            treeTrunk.style.opacity = '0';
+            treeTrunk.style.transform = 'scaleY(0.1)';
+            void treeTrunk.offsetWidth;
+            treeTrunk.style.animation = 'growTrunk 0.5s forwards';
+            treeTrunk.style.animationDelay = '1.5s';
+            
+            star.style.animation = 'none';
+            star.style.opacity = '0';
+            star.style.transform = 'scale(0)';
+            void star.offsetWidth;
+            star.style.animation = 'starAppear 0.8s forwards';
+            star.style.animationDelay = '1.8s';
+            
+            // Remove existing decorations
+            const existingDecorations = document.querySelectorAll('.decoration');
+            existingDecorations.forEach(decoration => decoration.remove());
+        }
+        
+        // Add decorations to the tree
+        function addDecorations() {
+            const tree = document.querySelector('.tree');
+            const decorationColors = ['red', 'blue', 'yellow', 'purple'];
+            
+            // Define positions for decorations on the tree
+            const decorationPositions = [
+                // Bottom section
+                {left: '135px', bottom: '30px', color: 'red'},
+                {left: '100px', bottom: '50px', color: 'blue'},
+                {left: '170px', bottom: '50px', color: 'yellow'},
+                
+                // Middle sections
+                {left: '120px', bottom: '110px', color: 'purple'},
+                {left: '150px', bottom: '110px', color: 'red'},
+                {left: '90px', bottom: '130px', color: 'blue'},
+                {left: '180px', bottom: '130px', color: 'yellow'},
+                
+                {left: '110px', bottom: '180px', color: 'purple'},
+                {left: '160px', bottom: '180px', color: 'red'},
+                {left: '80px', bottom: '200px', color: 'blue'},
+                {left: '190px', bottom: '200px', color: 'yellow'},
+                
+                // Top sections
+                {left: '130px', bottom: '250px', color: 'purple'},
+                {left: '145px', bottom: '250px', color: 'red'},
+                {left: '70px', bottom: '270px', color: 'blue'},
+                {left: '200px', bottom: '270px', color: 'yellow'},
+            ];
+            
+            // Create and add decorations
+            decorationPositions.forEach((pos, index) => {
+                const decoration = document.createElement('div');
+                decoration.classList.add('decoration', pos.color);
+                decoration.style.left = pos.left;
+                decoration.style.bottom = pos.bottom;
+                decoration.style.animationDelay = `${index * 0.1 + 2}s`;
+                
+                tree.appendChild(decoration);
+            });
+        }
+        
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create snowflakes
+            createSnowflakes();
+            
+            // Auto-grow the tree after a short delay
+            setTimeout(growTree, 500);
+            
+            // Auto-add decorations after tree grows
+            setTimeout(addDecorations, 2500);
+            
+            // Button event listeners
+            document.getElementById('growTreeBtn').addEventListener('click', function() {
+                growTree();
+                // After tree grows, add decorations
+                setTimeout(addDecorations, 1800);
+            });
+            
+            document.getElementById('addDecorationsBtn').addEventListener('click', addDecorations);
+            
+            // Add some extra interactive fun - make decorations twinkle on click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('decoration')) {
+                    e.target.style.animation = 'none';
+                    void e.target.offsetWidth;
+                    e.target.style.animation = 'fadeIn 0.5s, glow 0.5s alternate 3';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
